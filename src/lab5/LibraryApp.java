@@ -1,6 +1,5 @@
 package lab5;
 
-
 public class LibraryApp {
 
 	// Create Controller, It will create an empty Library 
