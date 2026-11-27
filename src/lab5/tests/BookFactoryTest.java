@@ -2,6 +2,7 @@ package lab5.tests;
 
 import org.junit.jupit.Assert.*;
 import lab5.BookFactory;
+import lab5.EBookFactory;
 import lab5.PaperBookFactory;
 import org.junit.Before;
 import org.junit.Test;
@@ -49,6 +50,13 @@ public class BookFactoryTest {
         assertTrue("Expected instance of AudioBook", book instanceof AudioBook);
         assertEquals("Project Hail Mary", book.getTitle());
     }
+    @Test
+    public void testControllerAddBookWithFactory(){
+        controller.addBook(new EBookFactory(), "Design Patterns");
+        Book addedBook = library.findBook("Design Patterns");
+        assertNotNull(addedBook);
+        assertTrue(addedBook instranceof EBook);
+    }
 
     @Test(expected = IllegalArgumentException.class)
     public void testUnsupportedBookTypeNullFactory() {
@@ -57,7 +65,7 @@ public class BookFactoryTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void testInvalidEmptyTitle() {
-        BookFactory paperBookFactory = new PaperBookFactory();
-        paperBookFactory.createBook("");
+        BookFactory factory = new PaperBookFactory();
+        factory.createBook("");
     }
 }
