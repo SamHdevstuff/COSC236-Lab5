@@ -3,12 +3,29 @@ package lab5;
 public class LibrarianController {
 	
 	Library library; // Library dependency
-	
+	BookFactory paperBookFactory; // BookFactory dependency
+	BookFactory audioBookFactory; // BookFactory dependency
+	BookFactory eBookFactory; // BookFactory dependency
+
 	public LibrarianController( ) {
 		this.library = new Library(); // Constructor injection
+		this.paperBookFactory = new PaperBookFactory(); // Constructor injection
+		this.audioBookFactory = new AudioBookFactory(); // Constructor injection
+		this.eBookFactory = new EBookFactory(); // Constructor injection
+
 	}
 	public Library getLibrary() {
 		return this.library;
+	}
+	public void addPaperBook(String title) {
+		library.addBook(paperBookFactory.createBook(title));
+	}
+	public void addAudioBook(String title) {
+		library.addBook(audioBookFactory.createBook(title));
+	}
+	public void addEBook(String title) {
+		library.addBook(eBookFactory.createBook(title));
+	}
 	}
 	public void showBooks() {
 		library.showBooks();
@@ -18,6 +35,12 @@ public class LibrarianController {
 	}
 	public void addBook(String title) {
 		library.addBook(new PaperBook(title));  // PaperBook class constructor dependency
+	}
+	public void addBook(BookFactory factory, String title) {
+		if(factory == null) {
+			throw new IllegalArgumentException("BookFactory cannot be null");
+		}
+		library.addBook(factory.createBook(title)); // BookFactory dependency
 	}
 	public void addMember(String name) {
 		library.addMember(new Member(name)); // Member class constructor dependency
