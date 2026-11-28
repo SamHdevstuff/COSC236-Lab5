@@ -8,7 +8,9 @@ import org.junit.jupiter.api.Test;
 import lab5.Library;
 import lab5.Book;
 import lab5.Member;
-
+import lab5.PaperBook;
+import lab5.EBook;
+import lab5.AudioBook;
 
 
 class TestAddRemoveBooks {
@@ -20,9 +22,9 @@ class TestAddRemoveBooks {
 		 this.library = new Library(); // empty library for each test
 	}
 
-	Book book1 = new Book("Dune");
-	Book book2 = new Book("1984");
-	Book book3 = new Book("Moby Dick");
+	Book book1 = new PaperBook("Dune");
+	Book book2 = new EBook("1984");
+	Book book3 = new AudioBook("Moby Dick");
 	
 	Member member = new Member("Grady Booch");
 	

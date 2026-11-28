@@ -9,9 +9,25 @@ public class LibraryApp {
 	private static void addMember(String name) {
 		librarian.addMember(name);
 	}	
-	private static void addBook(String title) {
-		librarian.addBook(title);
+	private static void addBook(String title, String type) {
+		switch (type.toLowerCase()) {
+			case "ebook":
+				librarian.addEBook(title);
+				break;
+			case "audiobook":
+				librarian.addAudioBook(title);
+				break;
+			case "paperbook":
+			default:
+				librarian.addPaperBook(title);
+				break;
+		}
 	}
+	private static void addBook(String title) {
+		addBook(title, "paperbook");
+	}
+
+	
 	private static void borrowBook(String title, String name) {
 		librarian.borrowBookByMember(title, name);
 	}
@@ -33,9 +49,9 @@ public class LibraryApp {
 		 
 	    // Adding some books to the catalog
 		System.out.println("\n *** Adding books to the library:");
-		librarian.addBook("Dune");
-		librarian.addBook("1984");
-		librarian.addBook("Moby Dick");
+		addBook("Dune", "paperbook");
+		addBook("1984", "ebook");
+		addBook("Moby Dick", "audiobook");
 		
 		// Adding members to the library
 		System.out.println("\n *** Adding members to the library:");

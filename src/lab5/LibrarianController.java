@@ -26,15 +26,12 @@ public class LibrarianController {
 	public void addEBook(String title) {
 		library.addBook(eBookFactory.createBook(title));
 	}
-	}
+	
 	public void showBooks() {
 		library.showBooks();
 	}
 	public void showMembers() {
 		library.showMembers();
-	}
-	public void addBook(String title) {
-		library.addBook(new PaperBook(title));  // PaperBook class constructor dependency
 	}
 	public void addBook(BookFactory factory, String title) {
 		if(factory == null) {
