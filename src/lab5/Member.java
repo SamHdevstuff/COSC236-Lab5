@@ -24,18 +24,32 @@ public class Member {
 	public String toString() {
 		return "Member: " + name;
 	}
+	
+	// SRP: delegate borrowing functionality to BorrowService
 	public void borrowBook(Book book) {
-		if (book != null && book.getIsAvailable() == true) {
-			borrowedBooks.add(book);
-			book.setIsAvailable(false);
+		BorrowingService borrowingService = new BorrowingService();
+		boolean success = borrowingService.borrowBook(this, book);
+		if (success) {
+			System.out.println("Book borrowed: " + book);
+		} else {
+			System.out.println("Could not borrow book: " + book);
 		}
 	}
+
+	// SRP: delegate returning functionality to BorrowService
 	public void returnBook(Book book) {
-		if (book != null) {
-			borrowedBooks.remove(book);
-			book.setIsAvailable(true);
+		BorrowingService borrowingService = new BorrowingService();
+		boolean success = borrowingService.returnBook(this, book);
+		if (success) {
+			System.out.println("Book returned: " + book);
+		} else {
+			System.out.println("Could not return book: " + book);
 		}
 	}
+	
+	
+	
+	
 	public void listBorrowedBooks() {
 		for (Book book : borrowedBooks)
 			System.out.println(book); // book.toString()

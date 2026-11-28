@@ -14,7 +14,10 @@ import static org.junit.jupiter.api.Assertions.*;
 				TestBorrowBooks.class,
 				TestNotAvailableBook.class,
 				TestRemoveMemberWithBooks.class,
-				TestController.class})
+				TestController.class,
+				EBookRentalTests.class,
+				AudioBookRentalTests.class,
+				BorrowingServiceTests.class})
 public class AllTests {
     // No need for test methods here; the suite will run the included classes
 }
