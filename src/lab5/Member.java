@@ -7,11 +7,14 @@ public class Member {
 
 	private String name;
 	private ArrayList<Book> borrowedBooks; // Book interface dependency
+	private BorrowingService borrowingService;
 	
-	public Member(String name) {
+	public Member(String name, BorrowingService service) {
 		this.name = name;
 		this.borrowedBooks = new ArrayList<>();
+		this.borrowingService = service;     // store the injected instance
 	}
+
 	public String getName() {
 		return name;
 	}
@@ -24,27 +27,22 @@ public class Member {
 	public String toString() {
 		return "Member: " + name;
 	}
+	public BorrowingService getBorrowingService() {
+	    return borrowingService;
+	}
 	
 	// SRP: delegate borrowing functionality to BorrowService
 	public void borrowBook(Book book) {
-		BorrowingService borrowingService = new BorrowingService();
-		boolean success = borrowingService.borrowBook(this, book);
-		if (success) {
-			System.out.println("Book borrowed: " + book);
-		} else {
-			System.out.println("Could not borrow book: " + book);
-		}
+	    BorrowingService borrowingService = BorrowingService.getInstance();
+	    BorrowingBookResult result = borrowingService.borrowBook(this, book);
+	    System.out.println("Success: " + result.IsSuccess() + ": " + result.getMessage());
 	}
 
 	// SRP: delegate returning functionality to BorrowService
 	public void returnBook(Book book) {
-		BorrowingService borrowingService = new BorrowingService();
-		boolean success = borrowingService.returnBook(this, book);
-		if (success) {
-			System.out.println("Book returned: " + book);
-		} else {
-			System.out.println("Could not return book: " + book);
-		}
+	    BorrowingService borrowingService = BorrowingService.getInstance();
+	    BorrowingBookResult result = borrowingService.returnBook(this, book);
+	    System.out.println("Success: " + result.IsSuccess() + ": " + result.getMessage());
 	}
 	
 	

@@ -6,13 +6,15 @@ public class LibrarianController {
 	BookFactory paperBookFactory; // BookFactory dependency
 	BookFactory audioBookFactory; // BookFactory dependency
 	BookFactory eBookFactory; // BookFactory dependency
+	private BorrowingService borrowingService;
+	
 
 	public LibrarianController( ) {
 		this.library = new Library(); // Constructor injection
 		this.paperBookFactory = new PaperBookFactory(); // Constructor injection
 		this.audioBookFactory = new AudioBookFactory(); // Constructor injection
 		this.eBookFactory = new EBookFactory(); // Constructor injection
-
+		this.borrowingService = BorrowingService.getInstance();
 	}
 	public Library getLibrary() {
 		return this.library;
@@ -40,8 +42,9 @@ public class LibrarianController {
 		library.addBook(factory.createBook(title)); // BookFactory dependency
 	}
 	public void addMember(String name) {
-		library.addMember(new Member(name)); // Member class constructor dependency
+		library.addMember(new Member(name, borrowingService));
 	}
+
 	public void removeBook(String title) {
 		library.removeBook(title); // remove 
 	}

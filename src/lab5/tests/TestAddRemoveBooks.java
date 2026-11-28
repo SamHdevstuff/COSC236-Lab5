@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import lab5.Library;
 import lab5.Book;
+import lab5.BorrowingService;
 import lab5.Member;
 import lab5.PaperBook;
 import lab5.EBook;
@@ -26,7 +27,8 @@ class TestAddRemoveBooks {
 	Book book2 = new EBook("1984");
 	Book book3 = new AudioBook("Moby Dick");
 	
-	Member member = new Member("Grady Booch");
+	BorrowingService service = BorrowingService.getInstance();
+	Member member = new Member("Grady Booch", service);
 	
 	@Test
 	void AddBooks() {
@@ -74,6 +76,5 @@ class TestAddRemoveBooks {
 		Book b = member.getBorrowedBooks().get(0); // the only book
 		assertEquals(b, book1,"The owned book should be the removed book");
 	}
-	
 	
 }

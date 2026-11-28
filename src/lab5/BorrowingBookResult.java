@@ -11,7 +11,7 @@ public class BorrowingBookResult {
         this.borrowingMessage = borrowingMessage;
     }
 
-    public boolean getIsSuccess() {
+    public boolean IsSuccess() {
         return isSuccess;
     }
 
@@ -19,7 +19,7 @@ public class BorrowingBookResult {
         this.isSuccess = isSuccess;
     }
 
-    public String getBorrowingMessage() {
+    public String getMessage() {
         return borrowingMessage;
     }
 
@@ -27,8 +27,4 @@ public class BorrowingBookResult {
         this.borrowingMessage = borrowingMessage;
     }
 
-    @Override
-    public String toString() {
-        return (isSuccess ? "SUCCESS: " : "FAILURE: ") + borrowingMessage;
-    }
 }

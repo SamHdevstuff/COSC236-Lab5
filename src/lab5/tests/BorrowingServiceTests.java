@@ -24,9 +24,9 @@ class BorrowingServiceTests {
 
     @BeforeEach
     void setUp() {
-        service = new BorrowingService();
-        alice = new Member("Alice");
-        bob = new Member("Bob");
+    	service = BorrowingService.getInstance();
+        alice = new Member("Alice", (BorrowingService) service);
+        bob = new Member("Bob", (BorrowingService) service);
         paper = new PaperBook("Dune");
         ebook = new EBook("1984");
         audio = new AudioBook("Moby Dick");
@@ -36,7 +36,7 @@ class BorrowingServiceTests {
 
     @Test
     void borrowSucceedsWhenAvailable() {
-        assertTrue(service.borrowBook(alice, paper));
+        assertTrue(service.borrowBook(alice, paper).IsSuccess());
         assertFalse(paper.getIsAvailable(), "Book should be unavailable after borrow");
         assertTrue(alice.getBorrowedBooks().contains(paper),
                 "Book should appear in member's list");
@@ -46,7 +46,7 @@ class BorrowingServiceTests {
     void returnSucceedsWhenBorrowed() {
         service.borrowBook(alice, paper);
 
-        assertTrue(service.returnBook(alice, paper));
+        assertTrue(service.returnBook(alice, paper).IsSuccess());
         assertTrue(paper.getIsAvailable(), "Book should be available after return");
         assertFalse(alice.getBorrowedBooks().contains(paper),
                 "Book should be removed from member's list");
@@ -54,12 +54,12 @@ class BorrowingServiceTests {
 
     @Test
     void worksForAllBookTypes() {
-        assertTrue(service.borrowBook(alice, paper));
-        assertTrue(service.borrowBook(alice, ebook));
-        assertTrue(service.borrowBook(alice, audio));
+        assertTrue(service.borrowBook(alice, paper).IsSuccess());
+        assertTrue(service.borrowBook(alice, ebook).IsSuccess());
+        assertTrue(service.borrowBook(alice, audio).IsSuccess());
         assertEquals(3, alice.borrowedBooksCount());
 
-        assertTrue(service.returnBook(alice, ebook));
+        assertTrue(service.returnBook(alice, ebook).IsSuccess());
         assertTrue(ebook.getIsAvailable());
         assertEquals(2, alice.borrowedBooksCount());
     }
@@ -68,9 +68,9 @@ class BorrowingServiceTests {
 
     @Test
     void cannotBorrowBookAlreadyBorrowedBySameMember() {
-        assertTrue(service.borrowBook(alice, paper));
+        assertTrue(service.borrowBook(alice, paper).IsSuccess());
         // Second borrow of the same book by the same member must fail
-        assertFalse(service.borrowBook(alice, paper),
+        assertFalse(service.borrowBook(alice, paper).IsSuccess(),
                 "Member must not borrow the same book twice");
 
         assertEquals(1, alice.borrowedBooksCount(),
@@ -80,9 +80,9 @@ class BorrowingServiceTests {
 
     @Test
     void cannotBorrowBookBorrowedByAnotherMember() {
-        assertTrue(service.borrowBook(alice, paper));
+        assertTrue(service.borrowBook(alice, paper).IsSuccess());
 
-        assertFalse(service.borrowBook(bob, paper),
+        assertFalse(service.borrowBook(bob, paper).IsSuccess(),
                 "Book already on loan must not be borrowable by another member");
         assertTrue(alice.getBorrowedBooks().contains(paper));
         assertFalse(bob.getBorrowedBooks().contains(paper));
@@ -90,7 +90,7 @@ class BorrowingServiceTests {
 
     @Test
     void cannotReturnBookNeverBorrowed() {
-        assertFalse(service.returnBook(alice, paper),
+        assertFalse(service.returnBook(alice, paper).IsSuccess(),
                 "Member must not return a book not in their list");
         assertTrue(paper.getIsAvailable(),
                 "Availability must not change on rejected return");
@@ -102,7 +102,7 @@ class BorrowingServiceTests {
         service.borrowBook(alice, paper);
 
         // Bob tries to return Alice's book
-        assertFalse(service.returnBook(bob, paper),
+        assertFalse(service.returnBook(bob, paper).IsSuccess(),
                 "Bob cannot return a book Alice borrowed");
         assertFalse(paper.getIsAvailable(),
                 "Book must stay unavailable because Alice still holds it");
@@ -112,9 +112,9 @@ class BorrowingServiceTests {
     @Test
     void cannotReturnBookTwice() {
         service.borrowBook(alice, paper);
-        assertTrue(service.returnBook(alice, paper));
+        assertTrue(service.returnBook(alice, paper).IsSuccess());
 
-        assertFalse(service.returnBook(alice, paper),
+        assertFalse(service.returnBook(alice, paper).IsSuccess(),
                 "Second return must be rejected");
         assertTrue(paper.getIsAvailable());
         assertEquals(0, alice.borrowedBooksCount());
@@ -124,12 +124,12 @@ class BorrowingServiceTests {
 
     @Test
     void nullArgumentsAreRejected() {
-        assertFalse(service.borrowBook(null, paper));
-        assertFalse(service.borrowBook(alice, null));
-        assertFalse(service.borrowBook(null, null));
+        assertFalse(service.borrowBook(null, paper).IsSuccess());
+        assertFalse(service.borrowBook(alice, null).IsSuccess());
+        assertFalse(service.borrowBook(null, null).IsSuccess());
 
-        assertFalse(service.returnBook(null, paper));
-        assertFalse(service.returnBook(alice, null));
-        assertFalse(service.returnBook(null, null));
+        assertFalse(service.returnBook(null, paper).IsSuccess());
+        assertFalse(service.returnBook(alice, null).IsSuccess());
+        assertFalse(service.returnBook(null, null).IsSuccess());
     }
 }
